@@ -4,7 +4,8 @@
 
 ### Bridging the Representation Gap in Knowledge Distillation via Teacher Assistant for Bird's Eye View Map Segmentation
 
-[![ICRA 2026](https://img.shields.io/badge/ICRA-2026-blue.svg)](#citation)
+[![ICRA 2026](https://img.shields.io/badge/ICRA-2026-blue.svg)](https://ieeexplore.ieee.org/document/11696738)
+[![IEEE Xplore](https://img.shields.io/badge/IEEE%20Xplore-11696738-00629B.svg?logo=ieee&logoColor=white)](https://ieeexplore.ieee.org/document/11696738)
 [![arXiv](https://img.shields.io/badge/arXiv-2508.09599-b31b1b.svg)](https://arxiv.org/abs/2508.09599)
 [![Python](https://img.shields.io/badge/Python-3.8-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-1.10-EE4C2C.svg?logo=pytorch&logoColor=white)](https://pytorch.org/)
@@ -13,7 +14,7 @@
 
 Beomjun Kim, Suhan Woo, Sejong Heo, Euntai Kim
 
-**Accepted at ICRA 2026** · [Paper (arXiv)](https://arxiv.org/abs/2508.09599)
+**Accepted at ICRA 2026** · [Paper (IEEE Xplore)](https://ieeexplore.ieee.org/document/11696738) · [arXiv](https://arxiv.org/abs/2508.09599)
 
 **A cost-effective KD framework that distills a LiDAR-Camera fusion teacher into a Camera-only student, with _zero_ extra inference cost.**
 
