@@ -130,7 +130,7 @@ BridgeTA
 
 ### Training
 
-BridgeTA starts from a trained LiDAR-Camera fusion **teacher** and a trained Camera-only **student** (BEVFusion segmentation models). Set their paths in [`configs/nuscenes/seg/BridgeTA.yaml`](configs/nuscenes/seg/BridgeTA.yaml):
+BridgeTA starts from a trained LiDAR-Camera fusion **teacher** and a trained Camera-only **student** (BEVFusion segmentation models). Set their paths in [`configs/nuscenes/seg/BridgeTA.yaml`](configs/nuscenes/seg/BridgeTA.yaml). The student backbone is initialized from the Swin-T pretrained weights `pretrained/swint-nuimages-pretrained.pth`, which you can download from the links in the [BEVFusion repository README](https://github.com/mit-han-lab/bevfusion) and place under `pretrained/`:
 
 ```yaml
 teacher_ckpt_path: pretrained/teacher_ckpt_path
