@@ -31,13 +31,6 @@ Beomjun Kim, Suhan Woo, Sejong Heo, Euntai Kim
 - **Multi-level distillation.** Feature-Level (FLD), Decoded-Level (DLD) and Logit-Level (LLD) distillation capture complementary information across the network.
 - **Student architecture untouched.** Teacher and TA are used only in training, so inference cost is identical to the Camera-only baseline.
 
-| Method | Latency (ms) | FLOPs (G) | Params (M) |
-| :--- | :---: | :---: | :---: |
-| Baseline (Camera-only) | 61.6 | 456.6 | 31.8 |
-| SimDistill | 69.2 (+7.6) | 493.5 (+36.9) | 32.4 (+0.6) |
-| MapDistill | 75.2 (+13.6) | 541.0 (+84.4) | 36.2 (+4.4) |
-| **BridgeTA (Ours)** | **61.6 (+0.0)** | **456.6 (+0.0)** | **31.8 (+0.0)** |
-
 ## Method
 
 BridgeTA distills at three levels. For every level, the loss is the Young's-inequality dual path
@@ -146,6 +139,15 @@ lambda_fld: 2.0   # λ1
 lambda_dld: 1.0   # λ2
 lambda_lld: 1.0   # λ3
 ```
+
+The checkpoints are loaded by key prefix, so the weights must be saved with the following prefixes:
+
+| Checkpoint | Required key prefixes |
+| :--- | :--- |
+| Teacher (LiDAR-Camera fusion, BEVFusion format) | `encoders.`, `fuser.`, `decoder.`, `heads.` |
+| Student (Camera-only) | `encoders_student.`, `decoder_student.`, `heads_student.` |
+
+A standard BEVFusion Camera-only checkpoint uses `encoders.`, `decoder.` and `heads.`, so rename these keys to the `*_student.` prefixes before using it as the student checkpoint.
 
 Then run distillation (the teacher and TA are frozen; the paper uses 2 GPUs, batch size 6, lr 1e-4, 20 epochs, cosine annealing):
 
